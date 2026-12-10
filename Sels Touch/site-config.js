@@ -39,7 +39,21 @@ window.SELS_CONFIG = {
     hoogte: 900            // hoogte van het iframe in pixels (alleen bij embedUrl)
   },
 
-  /* 3. REVIEWS OP DE HOMEPAGE
+  /* 3. AANVRAAGFORMULIER (pagina afspraak-maken.html)
+     Aanvragen komen als mail binnen via de gratis dienst Web3Forms.
+     Zo regel je de sleutel (eenmalig, 1 minuut):
+       a) Ga naar web3forms.com en vul het mailadres van de salon in.
+       b) Je krijgt een "Access Key" in de mail. Plak die hieronder.
+     De mail komt binnen op het adres van stap a. Met "Beantwoorden"
+     mail je de klant direct terug.
+     Staat er een link bij boeking (hierboven) ingevuld, dan verschijnt die
+     agenda in plaats van dit formulier.                                      */
+  formulier: {
+    sleutel: "",
+    onderwerp: "Nieuwe afspraakaanvraag via selstouch.nl"
+  },
+
+  /* 4. REVIEWS OP DE HOMEPAGE
      Zolang dit leeg is, staan er voorbeeldreviews. Vul maximaal 3 echte
      reviews in; ze vervangen de voorbeelden automatisch.
      Voorbeeld:

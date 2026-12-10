@@ -72,12 +72,12 @@ SEO (wat er al in zit)
 
 Nog te doen voor livegang
 - Hosting voor selstouch.nl, met https en een 301 van www naar zonder www.
-- Boekingsplugin plakken in site-config.js en testen op afspraak-maken.html.
 - Privacyverklaring en algemene voorwaarden laten nalezen. Vul in de privacyverklaring
   het gekozen boekingssysteem en de bewaartermijn aan. Het boekingssysteem moet je
   ook noemen als verwerker.
 - Persoonlijk verhaal en foto's op over-ons.html (zie opmerking in de code).
-- Het contactformulier ontbreekt bewust, want daar is een server voor nodig.
+- Aanvraagformulier activeren: maak op web3forms.com een sleutel aan met het mailadres van
+  de salon en plak die in site-config.js bij formulier.sleutel. Doe daarna een testaanvraag.
 - Controleer de kaart (Google Maps) zodra de site online staat.
 
 Contactgegevens in de site

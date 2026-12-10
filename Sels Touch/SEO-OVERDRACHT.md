@@ -13,10 +13,13 @@ Overdracht van de SEO-optimalisatie (10 december 2026).
 
 ## Nog te doen (klant of webbouwer)
 
-### 1. Online boeken werkend maken (belangrijk)
-- De link in de Instagram-bio (`https://www.sels-touch.salonized.com/...`) **werkt niet**: door "www." geeft de browser een beveiligingsfout. Haal "www." weg of kopieer de link opnieuw uit Salonized.
-- Zonder "www." meldt Salonized nu "This account is inactive". Controleer in Salonized of online boeken aanstaat en wat de juiste link is.
-- Plak die link in `site-config.js` bij `embedUrl`. Dan staat de agenda direct op de pagina Afspraak maken.
+### 1. Aanvraagformulier activeren (belangrijk)
+Op de pagina Afspraak maken staat een aanvraagformulier. Aanvragen komen als mail binnen via de gratis dienst Web3Forms.
+- Ga naar web3forms.com en vul het mailadres van de salon in. Je krijgt een sleutel (Access Key) in de mail.
+- Plak die sleutel in `site-config.js` bij `formulier.sleutel`.
+- Doe na livegang een testaanvraag en kijk of de mail binnenkomt (controleer ook de spammap).
+- Met "Beantwoorden" in de mail stuur je de klant direct een bevestiging.
+- Pas ook de link in de Instagram-bio aan naar `https://selstouch.nl/afspraak-maken.html`. De huidige Salonized-link werkt niet.
 
 ### 2. Domein en livegang
 - Het domein `https://selstouch.nl` staat al in alle bestanden. Laat de hosting `www.selstouch.nl` doorsturen naar `https://selstouch.nl` (301), zodat Google maar één adres ziet.

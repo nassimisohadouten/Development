@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afspraak maken voor laserontharing in Tilburg | Sel's Touch</title>
-<meta name="description" content="Plan online je afspraak voor laserontharing bij Sel's Touch in Tilburg. Kies zelf je dag en tijd, of bel en app ons. Jellinghausstraat 2-5, Tilburg.">
+<meta name="description" content="Vraag online je afspraak aan voor laserontharing bij Sel's Touch in Tilburg. Kies je behandeling en voorkeursmoment, of bel en app ons. Jellinghausstraat 2-5, Tilburg.">
 <meta property="og:title" content="Afspraak maken voor laserontharing in Tilburg | Sel's Touch">
-<meta property="og:description" content="Plan online je afspraak voor laserontharing bij Sel's Touch in Tilburg. Kies zelf je dag en tijd, of bel en app ons. Jellinghausstraat 2-5, Tilburg.">
+<meta property="og:description" content="Vraag online je afspraak aan voor laserontharing bij Sel's Touch in Tilburg. Kies je behandeling en voorkeursmoment, of bel en app ons. Jellinghausstraat 2-5, Tilburg.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Sel's Touch">
@@ -76,7 +76,7 @@
   <section class="page-head">
     <div class="wrap">
       <h1>Afspraak maken</h1>
-      <p class="lead">Kies een moment dat jou past. Voor je eerste afspraak plannen we ruim de tijd voor kennismaking en huidanalyse.</p>
+      <p class="lead">Laat weten wanneer het jou past. Voor je eerste afspraak nemen we ruim de tijd voor kennismaking en huidanalyse.</p>
     </div>
   </section>
 
@@ -88,18 +88,84 @@
         <p><strong>Je tweede behandeling gratis.</strong> Geldig de hele maand december, voor dezelfde zone(s) als je eerste behandeling.</p>
       </div>
       <div class="boeking" id="boeking-widget">
-        <div class="boeking-leeg" data-boeking-leeg>
-          <p>Plan je afspraak persoonlijk: bel of stuur een bericht, dan zoeken we samen een moment.</p>
-          <div class="big-btns">
-        <a class="big-btn" href="https://wa.me/31628184086" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 20.8l1.5-4.6A8.6 8.6 0 1 1 8 19.4l-4.8 1.4z"/><path d="M9 8.2c-.4 3.2 3.4 7 6.6 6.6l.9-1.6-2-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-2z"/></svg><span>WhatsApp</span></a>
-        <a class="big-btn" href="tel:+31628184086"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span>Bellen</span></a>
-      </div>
+        <!-- AANVRAAGFORMULIER: komt als mail binnen via Web3Forms. Zet de sleutel in site-config.js (formulier.sleutel). -->
+        <form class="afspraak-form" id="afspraak-form" data-boeking-leeg novalidate>
+          <h2 class="form-title">Vraag je afspraak aan</h2>
+          <p class="form-intro">Vul het formulier in. We bevestigen je afspraak zo snel mogelijk per telefoon, WhatsApp of mail.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-naam">Naam</label>
+              <input id="f-naam" name="naam" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-tel">Telefoonnummer</label>
+              <input id="f-tel" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" required>
+            </div>
+            <div class="field field--wide">
+              <label for="f-mail">E-mailadres</label>
+              <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field field--wide">
+              <label for="f-zone">Behandeling</label>
+              <select id="f-zone" name="behandeling" required>
+                <option value="">Kies een behandeling</option>
+                <optgroup label="Gezicht">
+                  <option>Bovenlip</option><option>Kin</option><option>Bakkebaarden</option><option>Hals</option><option>Volledig gezicht</option>
+                </optgroup>
+                <optgroup label="Bovenlichaam">
+                  <option>Oksels</option><option>Onderarmen</option><option>Bovenarmen</option><option>Hele armen</option><option>Buik</option><option>Borst</option><option>Rug</option>
+                </optgroup>
+                <optgroup label="Onderlichaam">
+                  <option>Bikinilijn volledig</option><option>Billen</option><option>Onderbenen</option><option>Bovenbenen</option><option>Hele benen</option>
+                </optgroup>
+                <optgroup label="Combinaties">
+                  <option>Oksels + bikinilijn</option><option>Oksels + hele armen</option><option>Bikinilijn + billen</option><option>Hele benen + bikinilijn</option>
+                </optgroup>
+                <optgroup label="Overig">
+                  <option>Full body</option><option>Meerdere zones, licht ik toe bij opmerkingen</option><option>Weet ik nog niet, ik wil advies</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-datum">Voorkeursdatum</label>
+              <input id="f-datum" name="voorkeursdatum" type="date" required>
+            </div>
+            <div class="field">
+              <label for="f-tijd">Voorkeurstijd</label>
+              <select id="f-tijd" name="voorkeurstijd" required>
+                <option value="">Kies een dagdeel</option>
+                <option>Ochtend</option><option>Middag</option><option>Avond</option><option>Maakt niet uit</option>
+              </select>
+            </div>
+            <fieldset class="field field--wide">
+              <legend>Is dit je eerste behandeling bij Sel's Touch?</legend>
+              <div class="radio-row">
+                <label><input type="radio" name="eerste_keer" value="Ja" required> Ja</label>
+                <label><input type="radio" name="eerste_keer" value="Nee"> Nee</label>
+              </div>
+            </fieldset>
+            <div class="field field--wide">
+              <label for="f-opm">Opmerkingen <span class="optional">(niet verplicht)</span></label>
+              <textarea id="f-opm" name="opmerkingen" rows="4"></textarea>
+            </div>
+            <label class="check field--wide">
+              <input type="checkbox" name="akkoord" value="Ja" required>
+              <span>Ik ben 18 jaar of ouder en ga akkoord met de <a href="privacy.html">privacyverklaring</a> en de <a href="algemene-voorwaarden.html">algemene voorwaarden</a>.</span>
+            </label>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+          <button class="btn" type="submit">Afspraak aanvragen</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="form-done" id="afspraak-klaar" hidden tabindex="-1">
+          <h2 class="form-title">Bedankt voor je aanvraag</h2>
+          <p>We hebben je aanvraag ontvangen en nemen zo snel mogelijk contact met je op om je afspraak te bevestigen.</p>
+          <p class="muted">Haast? <a href="tel:+31628184086">Bel +31 6 28184086</a> of stuur een <a href="https://wa.me/31628184086" target="_blank" rel="noopener">WhatsApp-bericht</a>.</p>
         </div>
-        <p class="boeking-alt" data-boeking-alt hidden>Liever persoonlijk? <a href="tel:+31628184086">Bel +31 6 28184086</a> of stuur een <a href="https://wa.me/31628184086" target="_blank" rel="noopener">WhatsApp-bericht</a>.</p>
+        <p class="boeking-alt" data-boeking-alt>Liever persoonlijk? <a href="tel:+31628184086">Bel +31 6 28184086</a> of stuur een <a href="https://wa.me/31628184086" target="_blank" rel="noopener">WhatsApp-bericht</a>.</p>
       </div>
       <ul class="goed-om-te-weten">
-        <li>Je bent 18 jaar of ouder.</li>
-        <li>Verplaatsen of annuleren kan tot 24 uur van tevoren. Lees de <a href="algemene-voorwaarden.html">algemene voorwaarden</a>.</li>
+                <li>Verplaatsen of annuleren kan tot 24 uur van tevoren. Lees de <a href="algemene-voorwaarden.html">algemene voorwaarden</a>.</li>
         <li>Je krijgt na je behandeling onze aftercare-kaart mee. Alvast lezen? <a href="assets/sels-touch-aftercare.pdf" target="_blank" rel="noopener">Bekijk de aftercare-kaart</a>.</li>
       </ul>
     </div>

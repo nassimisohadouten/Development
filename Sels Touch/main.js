@@ -121,3 +121,66 @@
     }
   }
 })();
+
+// Aanvraagformulier op afspraak-maken.html: verstuurt de aanvraag als mail via Web3Forms
+(function () {
+  var form = document.getElementById('afspraak-form');
+  if (!form) return;
+  var cfg = (window.SELS_CONFIG || {}).formulier || {};
+  var status = form.querySelector('.form-status');
+  var knop = form.querySelector('button[type="submit"]');
+  var klaar = document.getElementById('afspraak-klaar');
+
+  // Geen datum in het verleden
+  var datum = form.querySelector('input[type="date"]');
+  if (datum) {
+    var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    datum.min = d.toISOString().slice(0, 10);
+  }
+
+  function melding(tekst, fout) {
+    status.textContent = tekst;
+    status.classList.toggle('is-fout', !!fout);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      var eerste = form.querySelector(':invalid');
+      form.classList.add('is-gecontroleerd');
+      melding('Vul de rode velden nog in.', true);
+      if (eerste) eerste.focus();
+      return;
+    }
+    if (!cfg.sleutel) {
+      melding('Online aanvragen is nog niet ingesteld. Bel of app ons op +31 6 28184086.', true);
+      return;
+    }
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    if (data.botcheck) return;                       // spam-robot
+    delete data.botcheck;
+    if (data.voorkeursdatum) {                       // 2026-12-18 wordt 18-12-2026
+      var p = data.voorkeursdatum.split('-'); data.voorkeursdatum = p[2] + '-' + p[1] + '-' + p[0];
+    }
+    data.access_key = cfg.sleutel;
+    data.subject = (cfg.onderwerp || 'Nieuwe afspraakaanvraag') + ': ' + data.naam;
+    data.from_name = "Website Sel's Touch";
+    data.replyto = data.email;
+
+    knop.disabled = true;
+    melding('Bezig met versturen...');
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (!res.success) throw new Error(res.message || 'mislukt');
+      form.hidden = true;
+      if (klaar) { klaar.hidden = false; klaar.focus(); }
+    }).catch(function () {
+      knop.disabled = false;
+      melding('Versturen is niet gelukt. Probeer het opnieuw, of bel of app ons op +31 6 28184086.', true);
+    });
+  });
+})();
