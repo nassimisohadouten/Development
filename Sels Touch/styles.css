@@ -2,6 +2,11 @@
    SEL'S TOUCH – gedeelde stijl voor alle pagina's
    Kleuren en lettertypen kun je hieronder op één plek aanpassen.
    ========================================================== */
+/* Lettertypen: lokaal gehost (sneller en zonder verbinding met Google) */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 500; font-display: swap; src: url("assets/fonts/cormorant-garamond.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 400; font-display: swap; src: url("assets/fonts/cormorant-garamond-italic.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 500; font-display: swap; src: url("assets/fonts/jost.woff2") format("woff2"); }
+
 :root {
   --bg:      #F4ECE2;   /* pagina-achtergrond */
   --bg-2:    #EBE1D4;   /* tweede vlak */
@@ -249,7 +254,7 @@ p { margin: 0 0 1.1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--dark); color: #D8CBB9; border-top: 1px solid rgba(244,236,226,.16); padding-block: 56px 32px; font-size: .96rem; }
-.footer-grid { display: grid; grid-template-columns: 1.5fr .8fr 1fr 1fr; gap: 40px clamp(28px, 4vw, 64px); }
+.footer-grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr 1fr 1fr; gap: 40px clamp(28px, 4vw, 64px); }
 .site-footer img { height: 62px; width: auto; margin-bottom: 14px; }
 .site-footer .wordmark { color: var(--on-dark); display: block; font-size: 1.05rem; }
 .site-footer h3 { color: var(--on-dark); font-size: 1.25rem; margin-bottom: 12px; }
@@ -494,3 +499,44 @@ p { margin: 0 0 1.1em; }
 .goed-om-te-weten li { padding-left: 1.4em; position: relative; }
 .goed-om-te-weten li::before { content: ""; position: absolute; left: 0; top: .72em; width: .7em; height: 1px; background: var(--brown); }
 .footer-bottom { flex-wrap: wrap; }
+
+/* ==========================================================
+   SEO EN BOEKEN (toegevoegd)
+   ========================================================== */
+/* Kruimelpad op de behandelpagina's */
+.crumbs { font-size: .9rem; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.crumbs a:hover { border-color: var(--brown); }
+.crumbs span[aria-hidden] { margin-inline: 6px; }
+
+/* Prijslabel onder de kop */
+.price-badge { font-family: var(--font-head); font-size: clamp(1.3rem, 2vw, 1.6rem); color: var(--brown); margin: -6px 0 28px; }
+.price-badge strong { font-weight: 500; }
+
+/* Links naar behandelpagina's */
+.link-list { list-style: none; margin: 0; padding: 0; }
+.link-list li { border-top: 1px solid var(--line); }
+.link-list li:last-child { border-bottom: 1px solid var(--line); }
+.link-list a { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; text-decoration: none; font-family: var(--font-head); font-size: 1.5rem; color: var(--brown); }
+.link-list a::after { content: "\2192"; font-family: var(--font-body); font-size: 1.1rem; transition: transform .2s ease; }
+.link-list a:hover::after { transform: translateX(6px); }
+.zone-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; }
+.area-list a { text-decoration: none; border-bottom: 1px solid var(--line); }
+.area-list a:hover { border-color: var(--brown); }
+
+/* Mobiele boekbalk: altijd een knop binnen bereik */
+.mobile-cta { display: none; }
+@media (max-width: 680px) {
+  .mobile-cta {
+    display: flex; gap: 10px; align-items: stretch;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    background: rgba(244, 236, 226, .97); border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .mobile-cta .btn { flex: 1; text-align: center; justify-content: center; }
+  .mobile-cta-icon { flex: none; width: 54px; display: grid; place-items: center; border: 1px solid var(--dark); color: var(--dark); }
+  .mobile-cta-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  body:has(.mobile-cta) { padding-bottom: 72px; }
+  .splash-on .mobile-cta { display: none; }
+}

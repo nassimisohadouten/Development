@@ -23,7 +23,15 @@ window.SELS_CONFIG = {
      c) knopUrl    – wil je dat alle knoppen direct naar de pagina van de
                      boekingsaanbieder gaan? Vul dan alleen dit veld in.
 
-     Laat je alles leeg, dan ziet de bezoeker de knoppen WhatsApp en Bellen. */
+     Laat je alles leeg, dan ziet de bezoeker de knoppen WhatsApp en Bellen.
+
+     SALONIZED (het boekingssysteem van Sel's Touch)
+     Zet de link naar de online agenda bij embedUrl. Dan staat de agenda
+     direct op de pagina afspraak-maken.html en blijft de klant op de site.
+     De link vind je in Salonized onder Instellingen, Online boeken, Widget.
+     Hij ziet er zo uit: "https://NAAM.salonized.com/widget_bookings/new"
+     Let op: zonder "www." ervoor, anders geeft de browser een
+     beveiligingsfout. Open de link eerst zelf om te testen.              */
   boeking: {
     embedUrl: "",
     embedCode: ``,

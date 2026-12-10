@@ -46,26 +46,25 @@
   var c = window.SELS_CONFIG || {};
   var b = c.boeking || {};
 
-  // 1. Domeinnaam: canonical, og:url en structured data
+  // 1. Domeinnaam. Canonical, og-tags en structured data staan vast in de HTML met
+  //    "https://JOUWDOMEIN.nl". Vervang dat bij livegang in alle bestanden (zoeken en vervangen).
+  //    Vangnet: is dat vergeten maar staat het domein wel in site-config.js, dan zet de site het hier goed.
+  //    Staat er nergens een domein, dan halen we de canonical weg, zodat Google niet naar een verkeerd adres kijkt.
   var domein = String(c.domein || '').replace(/\/+$/, '');
-  if (domein && !document.querySelector('meta[name="robots"][content*="noindex"]')) {
-    var pad = location.pathname.split('/').pop();
-    if (pad === 'index.html') pad = '';
-    var url = domein + '/' + pad;
-    var canon = document.querySelector('link[rel="canonical"]');
-    if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
-    canon.href = url;
-    var og = document.querySelector('meta[property="og:url"]');
-    if (!og) { og = document.createElement('meta'); og.setAttribute('property', 'og:url'); document.head.appendChild(og); }
-    og.content = url;
-    var ld = document.querySelector('script[type="application/ld+json"]');
-    if (ld) {
-      try {
-        var data = JSON.parse(ld.textContent);
-        data.url = domein + '/';
-        data.image = domein + '/assets/logo-embleem.png';
-        ld.textContent = JSON.stringify(data);
-      } catch (e) {}
+  var PLACEHOLDER = 'https://JOUWDOMEIN.nl';
+  var tags = document.querySelectorAll('link[rel="canonical"], meta[property="og:url"], meta[property="og:image"]');
+  for (var t = 0; t < tags.length; t++) {
+    var attr = tags[t].tagName === 'LINK' ? 'href' : 'content';
+    var val = tags[t].getAttribute(attr) || '';
+    if (val.indexOf(PLACEHOLDER) === 0) {
+      if (domein) tags[t].setAttribute(attr, domein + val.slice(PLACEHOLDER.length));
+      else if (attr === 'href' || tags[t].getAttribute('property') === 'og:url') tags[t].parentNode.removeChild(tags[t]);
+    }
+  }
+  if (domein) {
+    var lds = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var l = 0; l < lds.length; l++) {
+      if (lds[l].textContent.indexOf(PLACEHOLDER) > -1) lds[l].textContent = lds[l].textContent.split(PLACEHOLDER).join(domein);
     }
   }
 
@@ -111,6 +110,8 @@
     var lijst = c.reviews.filter(function (r) { return r && r.tekst; }).slice(0, 3);
     if (lijst.length) {
       rv.textContent = '';
+      var sectie = document.getElementById('reviews-sectie');
+      if (sectie) sectie.hidden = false;
       lijst.forEach(function (r) {
         var q = document.createElement('blockquote');
         var p = document.createElement('p'); p.textContent = r.tekst;

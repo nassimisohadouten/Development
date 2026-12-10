@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://JOUWDOMEIN.nl/</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/behandelingen.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/tarieven.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/over-ons.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/afspraak-maken.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/contact.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/algemene-voorwaarden.html</loc></url>
-  <url><loc>https://JOUWDOMEIN.nl/privacy.html</loc></url>
+  <url><loc>https://JOUWDOMEIN.nl/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/behandelingen.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/laserontharing-oksels.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/laserontharing-bikinilijn.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/laserontharing-benen.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/laserontharing-gezicht.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/laserontharing-mannen.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/tarieven.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/afspraak-maken.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/over-ons.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/contact.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/algemene-voorwaarden.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://JOUWDOMEIN.nl/privacy.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

@@ -14,6 +14,8 @@ Bestanden
 - afspraak-maken.html Afspraak maken (hier komt de boekingsplugin)
 - contact.html        Contact
 - privacy.html        Privacyverklaring (CONCEPT)
+- laserontharing-*.html  Vijf behandelpagina's per zone (gezicht, oksels, bikinilijn,
+                        benen, mannen). Elk met eigen titel, prijzen, FAQ en structured data.
 - 404.html            Pagina niet gevonden
 - site-config.js      INSTELLINGEN: domeinnaam, boekingsplugin, reviews (zie hieronder)
 - robots.txt, sitemap.xml  Vervang "JOUWDOMEIN.nl" door de echte domeinnaam (zoeken en vervangen)
@@ -22,8 +24,7 @@ Bestanden
 - assets/             Logo, foto's (WebP), PDF's van menukaart en aftercare-kaart
 
 Lettertypen
-Cormorant Garamond en Jost via Google Fonts. Wil je geen verbinding met Google
-(privacy), host de lettertypen dan zelf en pas de <link> in de <head> aan.
+Cormorant Garamond en Jost staan lokaal in assets/fonts (geen verbinding met Google).
 
 Openingsactie (tijdelijk)
 "Je tweede behandeling gratis", geldig in december 2026. Op vier plekken:
@@ -47,9 +48,10 @@ Contactknoppen en kaart
   De iframe staat in een kaart met adres en "Route plannen" als terugval.
 
 Instellingen in site-config.js (het enige bestand dat je hoeft aan te passen)
-1. domein: vul de domeinnaam in. De site zet daarmee zelf canonical, og:url en de
-   url in de structured data goed. Daarna alleen nog JOUWDOMEIN.nl vervangen in
-   robots.txt en sitemap.xml.
+1. domein: BELANGRIJK. Vervang bij livegang in ALLE bestanden "https://JOUWDOMEIN.nl"
+   door het echte adres (zoeken en vervangen in je editor). Dat staat in de canonical,
+   og-tags, structured data, robots.txt en sitemap.xml. Vul het domein ook in
+   site-config.js in: dat is een vangnet als je een bestand vergeet.
 2. boeking: de boekingsplugin. Alle knoppen "Afspraak maken" (menu, hero, footer,
    acties) wijzen naar afspraak-maken.html. Daar verschijnt de plugin als je een
    van deze velden invult:
@@ -58,6 +60,15 @@ Instellingen in site-config.js (het enige bestand dat je hoeft aan te passen)
    - knopUrl   : alle knoppen gaan direct naar de pagina van de boekingsaanbieder
    Staat er niets ingevuld, dan ziet de bezoeker de knoppen WhatsApp en Bellen.
 3. reviews: maximaal 3 echte reviews. Ze vervangen de voorbeelden op de homepage.
+
+SEO (wat er al in zit)
+- Unieke titel en omschrijving per pagina, gericht op "laserontharing Tilburg" en zones.
+- Vaste canonical, og-tags en deelafbeelding (assets/og-sels-touch.jpg, 1200x630).
+- Structured data: BeautySalon met adres, prijzen en werkgebied (homepage), FAQPage,
+  Service en BreadcrumbList. Test na livegang via search.google.com/test/rich-results.
+- Sitemap met alle pagina's. Dien hem in bij Google Search Console.
+- Reviews-sectie blijft verborgen tot er echte reviews in site-config.js staan.
+- Mobiele boekbalk onderin beeld (class "mobile-cta") op elke pagina.
 
 Nog te doen voor livegang
 - Domeinnaam en hosting (zie site-config.js en robots.txt/sitemap.xml).
