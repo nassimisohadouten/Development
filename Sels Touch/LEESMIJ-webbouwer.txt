@@ -1,0 +1,74 @@
+SEL'S TOUCH – WEBSITEONTWERP (voor de webbouwer)
+================================================
+
+Wat is dit?
+Een compleet ontwerp in HTML en CSS, zonder framework. Het kan als statische site
+op elke hosting, of als basis dienen voor een CMS (bijvoorbeeld WordPress).
+
+Bestanden
+- index.html          Home
+- behandelingen.html  Behandelingen
+- tarieven.html       Tarieven (prijzen komen van de menukaart van de klant)
+- over-ons.html       Over ons
+- algemene-voorwaarden.html  Algemene voorwaarden (CONCEPT, laat nalezen door een jurist)
+- afspraak-maken.html Afspraak maken (hier komt de boekingsplugin)
+- contact.html        Contact
+- privacy.html        Privacyverklaring (CONCEPT)
+- 404.html            Pagina niet gevonden
+- site-config.js      INSTELLINGEN: domeinnaam, boekingsplugin, reviews (zie hieronder)
+- robots.txt, sitemap.xml  Vervang "JOUWDOMEIN.nl" door de echte domeinnaam (zoeken en vervangen)
+- styles.css          Alle opmaak. Kleuren en lettertypen staan bovenaan, onder ":root".
+- main.js             Mobiel menu en automatisch verbergen van de openingsactie
+- assets/             Logo, foto's (WebP), PDF's van menukaart en aftercare-kaart
+
+Lettertypen
+Cormorant Garamond en Jost via Google Fonts. Wil je geen verbinding met Google
+(privacy), host de lettertypen dan zelf en pas de <link> in de <head> aan.
+
+Openingsactie (tijdelijk)
+"Je tweede behandeling gratis", geldig in december 2026. Op vier plekken:
+- Actiebalk bovenaan elke pagina (blok "ACTIEBALK" in elke pagina)
+- Sectie #actie op de homepage
+- Melding bij tarieven.html en contact.html (class "promo-note")
+Alle onderdelen hebben het attribuut data-actie-tot="2026-12-31" en verdwijnen
+na die datum automatisch (main.js). Daarna kun je de blokken verwijderen.
+
+Entree (intro)
+Op de homepage staat een korte entree: logo, naam en daarna schuift het scherm omhoog.
+Hij verschijnt één keer per bezoek (sessionStorage 'sels-intro'), wordt overgeslagen bij
+een #-link of "minder beweging" en is overslaanbaar (knop, klik of Escape). Uitzetten:
+verwijder het blok "ENTREE" in index.html.
+
+Contactknoppen en kaart
+- Contactblok onderaan de homepage en op contact.html: grote knoppen WhatsApp en Bellen
+  (class "big-btn"), met daaronder de kaart (class "map-block").
+- De kaart is een Google Maps-embed op het adres. Wil je de officiele kaart van het
+  Google Bedrijfsprofiel, plak dan de embedcode van Google Maps in plaats van de iframe.
+  De iframe staat in een kaart met adres en "Route plannen" als terugval.
+
+Instellingen in site-config.js (het enige bestand dat je hoeft aan te passen)
+1. domein: vul de domeinnaam in. De site zet daarmee zelf canonical, og:url en de
+   url in de structured data goed. Daarna alleen nog JOUWDOMEIN.nl vervangen in
+   robots.txt en sitemap.xml.
+2. boeking: de boekingsplugin. Alle knoppen "Afspraak maken" (menu, hero, footer,
+   acties) wijzen naar afspraak-maken.html. Daar verschijnt de plugin als je een
+   van deze velden invult:
+   - embedUrl  : link voor een iframe
+   - embedCode : embedcode met script en/of div (scripts worden automatisch uitgevoerd)
+   - knopUrl   : alle knoppen gaan direct naar de pagina van de boekingsaanbieder
+   Staat er niets ingevuld, dan ziet de bezoeker de knoppen WhatsApp en Bellen.
+3. reviews: maximaal 3 echte reviews. Ze vervangen de voorbeelden op de homepage.
+
+Nog te doen voor livegang
+- Domeinnaam en hosting (zie site-config.js en robots.txt/sitemap.xml).
+- Boekingsplugin plakken in site-config.js en testen op afspraak-maken.html.
+- Privacyverklaring en algemene voorwaarden laten nalezen. Vul in de privacyverklaring
+  het gekozen boekingssysteem en de bewaartermijn aan. Het boekingssysteem moet je
+  ook noemen als verwerker.
+- Persoonlijk verhaal en foto's op over-ons.html (zie opmerking in de code).
+- Het contactformulier ontbreekt bewust, want daar is een server voor nodig.
+- Controleer de kaart (Google Maps) zodra de site online staat.
+
+Contactgegevens in de site
+Jellinghausstraat 2-5, 5048 AZ Tilburg | +31 6 28184086 | Instagram @selstouch
+Op afspraak geopend.
