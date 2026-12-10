@@ -1,4 +1,4 @@
-SEL'S TOUCH – WEBSITEONTWERP (voor de webbouwer)
+SEL'S TOUCH: WEBSITEONTWERP (voor de webbouwer)
 ================================================
 
 Wat is dit?
@@ -72,12 +72,13 @@ SEO (wat er al in zit)
 
 Nog te doen voor livegang
 - Hosting voor selstouch.nl, met https en een 301 van www naar zonder www.
-- Privacyverklaring en algemene voorwaarden laten nalezen. Vul in de privacyverklaring
-  het gekozen boekingssysteem en de bewaartermijn aan. Het boekingssysteem moet je
-  ook noemen als verwerker.
+- Privacyverklaring en algemene voorwaarden laten nalezen. Google Agenda en Gmail
+  staan als verwerker in de privacyverklaring. Controleer nog de bewaartermijn.
 - Persoonlijk verhaal en foto's op over-ons.html (zie opmerking in de code).
-- Aanvraagformulier activeren: maak op web3forms.com een sleutel aan met het mailadres van
-  de salon en plak die in site-config.js bij formulier.sleutel. Doe daarna een testaanvraag.
+- Online agenda koppelen: volg google-agenda/INSTALLATIE.md. Het Google Apps Script draait
+  op het Google-account van de salon en geeft een webadres. Plak dat in site-config.js bij
+  agenda.url. Controleer de openingstijden in Code.gs en de behandelduur in site-config.js.
+  Zolang agenda.url leeg is, toont de afspraakpagina bij stap 2 Bellen en WhatsApp.
 - Controleer de kaart (Google Maps) zodra de site online staat.
 
 Contactgegevens in de site

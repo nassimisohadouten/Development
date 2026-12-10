@@ -9,16 +9,16 @@ Overdracht van de SEO-optimalisatie (10 december 2026).
 3. **Structured data** (de gegevens die Google leest): bedrijf met adres, coördinaten, werkgebied (Tilburg en omliggende plaatsen), alle prijzen, veelgestelde vragen en een kruimelpad.
 4. **Techniek**: vaste canonical-links, een deelafbeelding voor WhatsApp en social media, een sitemap met alle pagina's en de lettertypen lokaal gehost. Dat laadt sneller en scheelt een privacypunt.
 5. **Nepreviews weg**: de voorbeeldreviews stonden als tekst op de homepage. Die sectie blijft nu verborgen tot er echte reviews zijn.
-6. **Boeken**: op de telefoon staat onderin altijd een balk met de knoppen Afspraak maken, WhatsApp en Bellen. De afspraakpagina is voorbereid op de Salonized-agenda.
+6. **Boeken**: op de telefoon staat onderin altijd een balk met de knoppen Afspraak maken, WhatsApp en Bellen. De afspraakpagina is een boekingswizard die werkt met Google Agenda.
 
 ## Nog te doen (klant of webbouwer)
 
-### 1. Aanvraagformulier activeren (belangrijk)
-Op de pagina Afspraak maken staat een aanvraagformulier. Aanvragen komen als mail binnen via de gratis dienst Web3Forms.
-- Ga naar web3forms.com en vul het mailadres van de salon in. Je krijgt een sleutel (Access Key) in de mail.
-- Plak die sleutel in `site-config.js` bij `formulier.sleutel`.
-- Doe na livegang een testaanvraag en kijk of de mail binnenkomt (controleer ook de spammap).
-- Met "Beantwoorden" in de mail stuur je de klant direct een bevestiging.
+### 1. Online agenda koppelen (belangrijk)
+Op de pagina Afspraak maken staat een boekingswizard in 4 stappen: behandeling (met prijs), datum en tijd, gegevens, bevestigen. De vrije tijden komen uit Google Agenda: alles wat in de agenda staat, is bezet. Een boeking komt direct in de agenda en salon en klant krijgen een mail. Betalen gebeurt in de salon.
+- Volg de stappen in `google-agenda/INSTALLATIE.md` (ongeveer 10 minuten, gratis).
+- Plak het webadres dat je krijgt in `site-config.js` bij `agenda.url`.
+- Controleer de openingstijden in `Code.gs` en de behandelduur per zone in `site-config.js`.
+- Doe na livegang een testboeking en kijk of de afspraak in de agenda staat en de mail binnenkomt.
 - Pas ook de link in de Instagram-bio aan naar `https://selstouch.nl/afspraak-maken.html`. De huidige Salonized-link werkt niet.
 
 ### 2. Domein en livegang
@@ -29,10 +29,10 @@ Op de pagina Afspraak maken staat een aanvraagformulier. Aanvragen komen als mai
 ### 3. Google Bedrijfsprofiel (de grootste winst voor lokale vindbaarheid)
 - Maak het profiel aan of claim het, met dezelfde naam, hetzelfde adres en telefoonnummer als op de site.
 - Hoofdcategorie: Ontharingsdienst of Laserontharingsdienst (kies wat Google aanbiedt), plus Schoonheidssalon.
-- Voeg de website, de link naar de Salonized-agenda, foto's van de praktijk en de diensten met prijzen toe.
+- Voeg de website, de afspraaklink (https://selstouch.nl/afspraak-maken.html), foto's van de praktijk en de diensten met prijzen toe.
 - Vraag elke tevreden klant om een Google-review. Reviews wegen zwaar mee in Google Maps.
 
 ### 4. Daarna
 - Zet echte reviews in `site-config.js` (maximaal 3).
 - Vul het persoonlijke verhaal van Sel aan op de pagina Over ons. Een gezicht en opleiding achter de praktijk geeft vertrouwen, ook voor Google.
-- Laat privacyverklaring en algemene voorwaarden nalezen. Noem Salonized als verwerker.
+- Laat privacyverklaring en algemene voorwaarden nalezen. Google (Agenda en Gmail) staat al als verwerker genoemd.

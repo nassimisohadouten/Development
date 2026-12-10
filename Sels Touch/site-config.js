@@ -12,46 +12,51 @@ window.SELS_CONFIG = {
      Voorbeeld: "https://www.selstouch.nl"                                    */
   domein: "https://selstouch.nl",
 
-  /* 2. ONLINE AFSPRAAK MAKEN (boekingsplugin)
-     Alle knoppen "Afspraak maken" openen de pagina afspraak-maken.html.
-     Daar verschijnt de boekingsplugin. Kies één van de drie opties:
-
-     a) embedUrl   – de plugin biedt een link voor een iframe.
-                     Voorbeeld: "https://boeken.voorbeeld.nl/sels-touch"
-     b) embedCode  – de plugin geeft een stukje code (met <script> en/of <div>).
-                     Plak die code tussen de backticks.
-     c) knopUrl    – wil je dat alle knoppen direct naar de pagina van de
-                     boekingsaanbieder gaan? Vul dan alleen dit veld in.
-
-     Laat je alles leeg, dan ziet de bezoeker de knoppen WhatsApp en Bellen.
-
-     SALONIZED (het boekingssysteem van Sel's Touch)
-     Zet de link naar de online agenda bij embedUrl. Dan staat de agenda
-     direct op de pagina afspraak-maken.html en blijft de klant op de site.
-     De link vind je in Salonized onder Instellingen, Online boeken, Widget.
-     Hij ziet er zo uit: "https://NAAM.salonized.com/widget_bookings/new"
-     Let op: zonder "www." ervoor, anders geeft de browser een
-     beveiligingsfout. Open de link eerst zelf om te testen.              */
-  boeking: {
-    embedUrl: "",
-    embedCode: ``,
-    knopUrl: "",
-    hoogte: 900            // hoogte van het iframe in pixels (alleen bij embedUrl)
+  /* 2. ONLINE AGENDA (Google Agenda)
+     Plak hier het webadres van het Google Apps Script (zie google-agenda/INSTALLATIE.md).
+     Het ziet er zo uit: "https://script.google.com/macros/s/.../exec"
+     Zolang dit leeg is, toont de afspraakpagina bij stap 2 de knoppen Bellen en WhatsApp. */
+  agenda: {
+    url: ""
   },
 
-  /* 3. AANVRAAGFORMULIER (pagina afspraak-maken.html)
-     Aanvragen komen als mail binnen via de gratis dienst Web3Forms.
-     Zo regel je de sleutel (eenmalig, 1 minuut):
-       a) Ga naar web3forms.com en vul het mailadres van de salon in.
-       b) Je krijgt een "Access Key" in de mail. Plak die hieronder.
-     De mail komt binnen op het adres van stap a. Met "Beantwoorden"
-     mail je de klant direct terug.
-     Staat er een link bij boeking (hierboven) ingevuld, dan verschijnt die
-     agenda in plaats van dit formulier.                                      */
-  formulier: {
-    sleutel: "",
-    onderwerp: "Nieuwe afspraakaanvraag via selstouch.nl"
-  },
+  /* 3. BEHANDELINGEN IN DE AFSPRAAKWIZARD
+     prijs in euro's, minuten = hoeveel tijd de agenda vrijhoudt.
+     Pas je prijzen aan? Doe dat ook op tarieven.html.                                     */
+  diensten: [
+    { groep: "Gezicht", items: [
+      { naam: "Bovenlip", prijs: 20, minuten: 15 },
+      { naam: "Kin", prijs: 20, minuten: 15 },
+      { naam: "Bakkebaarden", prijs: 20, minuten: 15 },
+      { naam: "Hals", prijs: 20, minuten: 15 },
+      { naam: "Volledig gezicht", prijs: 50, minuten: 30 }
+    ]},
+    { groep: "Bovenlichaam", items: [
+      { naam: "Oksels", prijs: 25, minuten: 15 },
+      { naam: "Onderarmen", prijs: 30, minuten: 20 },
+      { naam: "Bovenarmen", prijs: 30, minuten: 20 },
+      { naam: "Hele armen", prijs: 50, minuten: 30 },
+      { naam: "Buik", prijs: 30, minuten: 20 },
+      { naam: "Borst", prijs: 30, minuten: 20 },
+      { naam: "Rug", prijs: 40, minuten: 30 }
+    ]},
+    { groep: "Onderlichaam", items: [
+      { naam: "Bikinilijn volledig", prijs: 40, minuten: 20 },
+      { naam: "Billen", prijs: 30, minuten: 20 },
+      { naam: "Onderbenen", prijs: 50, minuten: 30 },
+      { naam: "Bovenbenen", prijs: 50, minuten: 30 },
+      { naam: "Hele benen", prijs: 80, minuten: 45 }
+    ]},
+    { groep: "Voordelige combinaties", items: [
+      { naam: "Oksels + bikinilijn", prijs: 50, minuten: 30 },
+      { naam: "Oksels + hele armen", prijs: 60, minuten: 40 },
+      { naam: "Bikinilijn + billen", prijs: 60, minuten: 35 },
+      { naam: "Hele benen + bikinilijn", prijs: 100, minuten: 60 }
+    ]},
+    { groep: "Full body", items: [
+      { naam: "Full body, inclusief gezicht", prijs: 150, minuten: 120 }
+    ]}
+  ],
 
   /* 4. REVIEWS OP DE HOMEPAGE
      Zolang dit leeg is, staan er voorbeeldreviews. Vul maximaal 3 echte

@@ -44,7 +44,6 @@
 // Instellingen uit site-config.js toepassen (domein, boeking, reviews)
 (function () {
   var c = window.SELS_CONFIG || {};
-  var b = c.boeking || {};
 
   // 1. Domeinnaam. Canonical, og-tags en structured data staan vast in de HTML met
   //    "https://JOUWDOMEIN.nl". Vervang dat bij livegang in alle bestanden (zoeken en vervangen).
@@ -68,42 +67,6 @@
     }
   }
 
-  // 2. Boeking: knoppen "Afspraak maken" en de plugin op afspraak-maken.html
-  if (b.knopUrl) {
-    var knoppen = document.querySelectorAll('[data-afspraak]');
-    for (var i = 0; i < knoppen.length; i++) {
-      knoppen[i].href = b.knopUrl;
-      if (/^https?:/i.test(b.knopUrl)) { knoppen[i].target = '_blank'; knoppen[i].rel = 'noopener'; }
-    }
-  }
-  var w = document.getElementById('boeking-widget');
-  if (w && (b.embedUrl || b.embedCode)) {
-    var holder = document.createElement('div');
-    holder.className = 'boeking-embed';
-    if (b.embedUrl) {
-      var f = document.createElement('iframe');
-      f.src = b.embedUrl;
-      f.title = 'Online afspraak maken';
-      f.loading = 'lazy';
-      f.style.height = (b.hoogte || 900) + 'px';
-      holder.appendChild(f);
-    } else {
-      holder.innerHTML = b.embedCode;
-      var scripts = holder.querySelectorAll('script');   // scripts in innerHTML draaien niet: opnieuw aanmaken
-      for (var s = 0; s < scripts.length; s++) {
-        var oud = scripts[s], nieuw = document.createElement('script');
-        for (var a = 0; a < oud.attributes.length; a++) nieuw.setAttribute(oud.attributes[a].name, oud.attributes[a].value);
-        nieuw.text = oud.text;
-        oud.parentNode.replaceChild(nieuw, oud);
-      }
-    }
-    var leeg = w.querySelector('[data-boeking-leeg]');
-    var alt = w.querySelector('[data-boeking-alt]');
-    w.insertBefore(holder, w.firstChild);
-    if (leeg) leeg.hidden = true;
-    if (alt) alt.hidden = false;
-  }
-
   // 3. Reviews op de homepage
   var rv = document.getElementById('reviews');
   if (rv && Array.isArray(c.reviews)) {
@@ -122,65 +85,3 @@
   }
 })();
 
-// Aanvraagformulier op afspraak-maken.html: verstuurt de aanvraag als mail via Web3Forms
-(function () {
-  var form = document.getElementById('afspraak-form');
-  if (!form) return;
-  var cfg = (window.SELS_CONFIG || {}).formulier || {};
-  var status = form.querySelector('.form-status');
-  var knop = form.querySelector('button[type="submit"]');
-  var klaar = document.getElementById('afspraak-klaar');
-
-  // Geen datum in het verleden
-  var datum = form.querySelector('input[type="date"]');
-  if (datum) {
-    var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-    datum.min = d.toISOString().slice(0, 10);
-  }
-
-  function melding(tekst, fout) {
-    status.textContent = tekst;
-    status.classList.toggle('is-fout', !!fout);
-  }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      var eerste = form.querySelector(':invalid');
-      form.classList.add('is-gecontroleerd');
-      melding('Vul de rode velden nog in.', true);
-      if (eerste) eerste.focus();
-      return;
-    }
-    if (!cfg.sleutel) {
-      melding('Online aanvragen is nog niet ingesteld. Bel of app ons op +31 6 28184086.', true);
-      return;
-    }
-    var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
-    if (data.botcheck) return;                       // spam-robot
-    delete data.botcheck;
-    if (data.voorkeursdatum) {                       // 2026-12-18 wordt 18-12-2026
-      var p = data.voorkeursdatum.split('-'); data.voorkeursdatum = p[2] + '-' + p[1] + '-' + p[0];
-    }
-    data.access_key = cfg.sleutel;
-    data.subject = (cfg.onderwerp || 'Nieuwe afspraakaanvraag') + ': ' + data.naam;
-    data.from_name = "Website Sel's Touch";
-    data.replyto = data.email;
-
-    knop.disabled = true;
-    melding('Bezig met versturen...');
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(data)
-    }).then(function (r) { return r.json(); }).then(function (res) {
-      if (!res.success) throw new Error(res.message || 'mislukt');
-      form.hidden = true;
-      if (klaar) { klaar.hidden = false; klaar.focus(); }
-    }).catch(function () {
-      knop.disabled = false;
-      melding('Versturen is niet gelukt. Probeer het opnieuw, of bel of app ons op +31 6 28184086.', true);
-    });
-  });
-})();
