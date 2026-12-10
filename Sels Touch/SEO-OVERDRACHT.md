@@ -19,7 +19,7 @@ Overdracht van de SEO-optimalisatie (10 december 2026).
 - Plak die link in `site-config.js` bij `embedUrl`. Dan staat de agenda direct op de pagina Afspraak maken.
 
 ### 2. Domein en livegang
-- Vervang `https://JOUWDOMEIN.nl` in alle bestanden door het echte domein.
+- Het domein `https://selstouch.nl` staat al in alle bestanden. Laat de hosting `www.selstouch.nl` doorsturen naar `https://selstouch.nl` (301), zodat Google maar één adres ziet.
 - Zet de site live en meld hem aan bij Google Search Console. Dien `sitemap.xml` in.
 - Test de structured data met de Rich Results Test van Google.
 

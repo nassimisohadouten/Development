@@ -10,7 +10,7 @@ window.SELS_CONFIG = {
      De site zet hiermee zelf de canonical-link, og:url en de url in de
      structured data (JSON-LD) goed.
      Voorbeeld: "https://www.selstouch.nl"                                    */
-  domein: "",
+  domein: "https://selstouch.nl",
 
   /* 2. ONLINE AFSPRAAK MAKEN (boekingsplugin)
      Alle knoppen "Afspraak maken" openen de pagina afspraak-maken.html.
